@@ -14,7 +14,7 @@ MEM_UTIL = 0.90             # vLLM default gpu_memory_utilization
 
 # name: (GPUs, VRAM per GPU in GB, EverXCloud marketplace price from, USD per GPU-hour, read 2026-12-21 08:15 UTC)
 SETUPS = {
-    "1x RTX PRO 6000 Blackwell 96 GB": (1, 96, 1.77),
+    "1x RTX PRO 6000 Blackwell 96 GB": (1, 96, 2.45),  # lowest IN-STOCK offer, read 2026-12-21 13:00 UTC
     "1x H100 SXM 80 GB": (1, 80, 4.30),
     "2x H100 SXM 80 GB (TP=2)": (2, 80, 4.30),
     "1x H200 141 GB": (1, 141, 5.64),
