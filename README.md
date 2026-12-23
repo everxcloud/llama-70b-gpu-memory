@@ -34,7 +34,7 @@ One 8,192-token conversation therefore holds 2.7 GB of KV cache, one 32,768-toke
 
 ## What fits, and what an 8K slot costs
 
-Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on December 23, 2026 at 00:30 UTC, tax included: Marketplace for the RTX PRO 6000 ($1.77; Premium $1.96) and the B300 ($7.70; Premium $9.11), Premium for the H100 SXM, H200 and B200, which had no Marketplace stock that day.
+Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on December 23, 2026 at 18:20 UTC, tax included: Marketplace for the RTX PRO 6000 ($1.77; Premium $2.42) and the B300 ($7.70; Premium $9.11), Premium for the H100 SXM, H200 and B200, which had no Marketplace stock that day.
 
 | Setup | Weights | Fits | KV room (GB) | Tokens in cache (BF16 KV) | Full sequences | $/hour | $ per sequence-slot-hour |
 | 1x RTX PRO 6000 Blackwell 96 GB | BF16 | no | - | - | - | 1.77 | - |
@@ -49,14 +49,14 @@ Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights
 | 1x H200 141 GB | BF16 | no | - | - | - | 4.80 | - |
 | 1x H200 141 GB | FP8 | yes | 52.4 | 159,760 | 19 | 4.80 | 0.253 |
 | 1x H200 141 GB | INT4 (AWQ/GPTQ) | yes | 82.4 | 251,465 | 30 | 4.80 | 0.160 |
-| 1x B200 180 GB | BF16 | yes | 16.9 | 51,575 | 6 | 6.08 | 1.013 |
-| 1x B200 180 GB | FP8 | yes | 87.5 | 266,876 | 32 | 6.08 | 0.190 |
-| 1x B200 180 GB | INT4 (AWQ/GPTQ) | yes | 117.5 | 358,582 | 43 | 6.08 | 0.141 |
-| 1x B300 270 GB | BF16 | yes | 97.9 | 298,767 | 36 | 7.70 | 0.214 |
-| 1x B300 270 GB | FP8 | yes | 168.4 | 514,069 | 62 | 7.70 | 0.124 |
-| 1x B300 270 GB | INT4 (AWQ/GPTQ) | yes | 198.5 | 605,774 | 73 | 7.70 | 0.105 |
+| 1x B200 180 GB | BF16 | yes | 16.9 | 51,575 | 6 | 7.38 | 1.230 |
+| 1x B200 180 GB | FP8 | yes | 87.5 | 266,876 | 32 | 7.38 | 0.231 |
+| 1x B200 180 GB | INT4 (AWQ/GPTQ) | yes | 117.5 | 358,582 | 43 | 7.38 | 0.172 |
+| 1x B300 288 GB | BF16 | yes | 114.1 | 348,206 | 42 | 7.70 | 0.183 |
+| 1x B300 288 GB | FP8 | yes | 184.6 | 563,507 | 68 | 7.70 | 0.113 |
+| 1x B300 288 GB | INT4 (AWQ/GPTQ) | yes | 214.7 | 655,212 | 79 | 7.70 | 0.097 |
 
-The B300 row uses 270 GB of usable memory per GPU, the figure EverXCloud uses for its B300 MIG layouts; some marketplace hosts list the same card as 288 GB.
+The B300 row uses the card's full 288 GB; usable memory is computed with the same 0.9 factor and 4 GB reserve as every other row.
 
 ## What the table says
 
