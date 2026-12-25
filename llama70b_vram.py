@@ -20,7 +20,7 @@ SETUPS = {
     "2x H100 SXM 80 GB (TP=2)": (2, 80, 5.03),   # Premium, 2x server
     "1x H200 141 GB": (1, 141, 8.51),  # Premium, 1x server
     "1x B200 180 GB": (1, 180, 11.32),  # Premium, 1x server
-    "1x B300 288 GB": (1, 288, 7.70),  # Marketplace (Premium 1x: 17.13)
+    "1x B300 288 GB": (1, 288, 7.70),  # Marketplace (Premium 1x: 21.92)
 }
 
 
