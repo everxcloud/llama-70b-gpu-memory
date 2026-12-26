@@ -34,7 +34,7 @@ One 8,192-token conversation therefore holds 2.7 GB of KV cache, one 32,768-toke
 
 ## What fits, and what an 8K slot costs
 
-Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on December 25, 2026 at 18:15 UTC, tax included: Marketplace for the RTX PRO 6000 ($1.29; Premium $2.89) and the B300 ($7.70; Premium $21.92 for a 1-GPU server, $10.80 per GPU in an 8-GPU server), Premium for the H100 SXM, H200 and B200, which had no Marketplace stock at that time, each priced for the server size in its row (1x or 2x; 8-GPU servers cost less per GPU).
+Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on December 26, 2026 at 09:11 UTC, tax included: Marketplace for the RTX PRO 6000 ($1.29; Premium $2.89) and the B300 ($7.70; Premium $21.92 for a 1-GPU server, $10.80 per GPU in an 8-GPU server), Premium for the H100 SXM, H200 and B200, which had no Marketplace stock at that time, each priced for the server size in its row (1x or 2x; 8-GPU servers cost less per GPU).
 
 | Setup | Weights | Fits | KV room (GB) | Tokens in cache (BF16 KV) | Full sequences | $/hour | $ per sequence-slot-hour |
 |---|---|---|---|---|---|---|---|
@@ -50,9 +50,9 @@ Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights
 | 1x H200 141 GB | BF16 | no | - | - | - | 8.51 | - |
 | 1x H200 141 GB | FP8 | yes | 52.4 | 159,760 | 19 | 8.51 | 0.448 |
 | 1x H200 141 GB | INT4 (AWQ/GPTQ) | yes | 82.4 | 251,465 | 30 | 8.51 | 0.284 |
-| 1x B200 180 GB | BF16 | yes | 16.9 | 51,575 | 6 | 11.32 | 1.887 |
-| 1x B200 180 GB | FP8 | yes | 87.5 | 266,876 | 32 | 11.32 | 0.354 |
-| 1x B200 180 GB | INT4 (AWQ/GPTQ) | yes | 117.5 | 358,582 | 43 | 11.32 | 0.263 |
+| 1x B200 180 GB | BF16 | yes | 16.9 | 51,575 | 6 | 13.34 | 2.223 |
+| 1x B200 180 GB | FP8 | yes | 87.5 | 266,876 | 32 | 13.34 | 0.417 |
+| 1x B200 180 GB | INT4 (AWQ/GPTQ) | yes | 117.5 | 358,582 | 43 | 13.34 | 0.310 |
 | 1x B300 288 GB | BF16 | yes | 114.1 | 348,206 | 42 | 7.70 | 0.183 |
 | 1x B300 288 GB | FP8 | yes | 184.6 | 563,507 | 68 | 7.70 | 0.113 |
 | 1x B300 288 GB | INT4 (AWQ/GPTQ) | yes | 214.7 | 655,212 | 79 | 7.70 | 0.097 |
