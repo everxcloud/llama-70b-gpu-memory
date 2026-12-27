@@ -44,9 +44,9 @@ Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights
 | 1x H100 SXM 80 GB | BF16 | no | - | - | - | 5.24 | - |
 | 1x H100 SXM 80 GB | FP8 | no | - | - | - | 5.24 | - |
 | 1x H100 SXM 80 GB | INT4 (AWQ/GPTQ) | yes | 27.5 | 83,923 | 10 | 5.24 | 0.524 |
-| 2x H100 SXM 80 GB (TP=2) | BF16 | no | - | - | - | 10.06 | - |
-| 2x H100 SXM 80 GB (TP=2) | FP8 | yes | 65.5 | 199,738 | 24 | 10.06 | 0.419 |
-| 2x H100 SXM 80 GB (TP=2) | INT4 (AWQ/GPTQ) | yes | 95.5 | 291,443 | 35 | 10.06 | 0.287 |
+| 2x H100 SXM 80 GB (TP=2) | BF16 | no | - | - | - | 16.56 | - |
+| 2x H100 SXM 80 GB (TP=2) | FP8 | yes | 65.5 | 199,738 | 24 | 16.56 | 0.690 |
+| 2x H100 SXM 80 GB (TP=2) | INT4 (AWQ/GPTQ) | yes | 95.5 | 291,443 | 35 | 16.56 | 0.473 |
 | 1x H200 141 GB | BF16 | no | - | - | - | 8.51 | - |
 | 1x H200 141 GB | FP8 | yes | 52.4 | 159,760 | 19 | 8.51 | 0.448 |
 | 1x H200 141 GB | INT4 (AWQ/GPTQ) | yes | 82.4 | 251,465 | 30 | 8.51 | 0.284 |
@@ -64,7 +64,7 @@ The B300 row uses the card's full 288 GB; usable memory is computed with the sam
 - **BF16 on one H200 is a trap.** 141 GB of weights on a 141 GB card leaves nothing for the KV cache. The smallest single GPU that serves BF16 Llama 70B is a B200, and even there only six 8K conversations fit.
 - **FP8 is the default worth starting from.** Quality on FP8 checkpoints of Llama 3.x 70B is close to BF16 for most chat and RAG workloads, and it halves the weight memory. One H200 then holds 19 concurrent 8K conversations; one B300 holds 68.
 - **4-bit on a 96 GB card is the low-cost floor.** An RTX PRO 6000 Blackwell with an AWQ checkpoint keeps 15 conversations of 8K tokens in memory for $1.29 an hour. It will be slower per token than an H100 or H200, so check latency before you commit, but for internal tools and batch jobs it is hard to beat.
-- **Two H100s are rarely better than one H200 or B300.** Tensor parallelism over two cards costs $10.06 an hour here and still cannot hold BF16 weights.
+- **Two H100s are rarely better than one H200 or B300.** Tensor parallelism over two cards costs $16.56 an hour here and still cannot hold BF16 weights.
 - **Long context changes the answer.** At 32K tokens per conversation, divide the "Full sequences" column by four. A single 128K-token request needs 43 GB of KV cache on its own, which rules out every 4-bit setup on an 80 GB card.
 
 "Sequence-slot-hour" is a memory number, not a throughput number. It tells you the price of keeping one conversation resident; tokens per second depend on the GPU's compute and bandwidth, batch size and your prompt lengths.
