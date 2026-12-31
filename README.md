@@ -89,6 +89,8 @@ With `--kv-cache-dtype fp8` the KV cache per token drops to 0.164 MB, so every "
 3. Multiply: users x context tokens x 0.328 MB. Add the weights and 4 GB per GPU. Divide by 0.9.
 4. Rent the lowest-priced GPU whose memory exceeds that number, run vLLM once, and read the KV cache size it reports.
 
+Card pages with today's price for the setups above: [RTX PRO 6000 96 GB](https://everxcloud.ai/en/gpu/rtx-pro-6000-96gb?utm_source=github&utm_medium=parasite&utm_campaign=ps-vram-llama-70b) (4-bit and FP8), [H200 141 GB](https://everxcloud.ai/en/gpu/h200-141gb?utm_source=github&utm_medium=parasite&utm_campaign=ps-vram-llama-70b) (FP8), [H100 SXM 80 GB](https://everxcloud.ai/en/gpu/h100-sxm-80gb?utm_source=github&utm_medium=parasite&utm_campaign=ps-vram-llama-70b) (4-bit, or two for FP8). The table's prices are the 30 Dec 2026 snapshot; the card pages show the current ones.
+
 Live prices for every GPU in the table, and a VRAM calculator for other models, are in the EverXCloud guide: https://everxcloud.ai/en/guides/how-much-vram-for-an-llm?utm_source=github&utm_medium=parasite&utm_campaign=ps-vram-llama-70b
 
 ## Limitations
