@@ -12,15 +12,15 @@ KV_BYTES = {"BF16": 2, "FP8": 1}
 OVERHEAD_GB_PER_GPU = 4.0   # CUDA context, activations, CUDA graphs (assumption, measure yours)
 MEM_UTIL = 0.90             # vLLM default gpu_memory_utilization
 
-# name: (GPUs, VRAM per GPU in GB, lowest in-stock on-demand EverXCloud price, USD per GPU-hour, read 2026-12-30 21:39 UTC)
-# Marketplace row: RTX PRO 6000. Premium rows: H100 SXM, H200, B200, B300 (no Marketplace stock for them on 2026-12-30); the price is the one of the same server size as the row (1x, 2x).
+# name: (GPUs, VRAM per GPU in GB, lowest in-stock on-demand EverXCloud price, USD per GPU-hour, read 2027-01-01 03:33 UTC)
+# Marketplace row: RTX PRO 6000. Premium rows: H100 SXM, H200, B200, B300 (no Marketplace stock for them on 2027-01-01); the price is the one of the same server size as the row (1x, 2x).
 SETUPS = {
-    "1x RTX PRO 6000 Blackwell 96 GB": (1, 96, 1.77),   # Marketplace (Premium: 2.41)
-    "1x H100 SXM 80 GB": (1, 80, 6.51),   # Premium, 1x server
-    "2x H100 SXM 80 GB (TP=2)": (2, 80, 7.59),   # Premium, 2x server
+    "1x RTX PRO 6000 Blackwell 96 GB": (1, 96, 1.29),   # Marketplace, Server Edition (Premium: 1.77)
+    "1x H100 SXM 80 GB": (1, 80, 4.80),   # Premium, 1x server
+    "2x H100 SXM 80 GB (TP=2)": (2, 80, 4.61),   # Premium, 2x server
     "1x H200 141 GB": (1, 141, 7.80),  # Premium, 1x server
     "1x B200 180 GB": (1, 180, 11.63),  # Premium, 1x server
-    "1x B300 288 GB": (1, 288, 13.66),  # Premium 1x server (B300 Marketplace is 7.50 per GPU but only as a whole 8-GPU server; Premium 8-GPU server: 12.55 per GPU)
+    "1x B300 288 GB": (1, 288, 13.66),  # Premium 1x server (B300 Marketplace is 7.50 per GPU but only as a whole 8-GPU server; Premium 8-GPU server: 9.00 per GPU)
 }
 
 

@@ -34,19 +34,19 @@ One 8,192-token conversation therefore holds 2.7 GB of KV cache, one 32,768-toke
 
 ## What fits, and what an 8K slot costs
 
-Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on December 30, 2026 at 21:39 UTC, tax excluded: Marketplace for the RTX PRO 6000 ($1.77; Premium $2.41), Premium for the H100 SXM, H200, B200 and B300 ($13.66 for a 1-GPU server, $12.55 per GPU in an 8-GPU server; the B300 is also on the Marketplace at $7.50 per GPU, but only as a whole 8-GPU server), each priced for the server size in its row (1x or 2x; 8-GPU servers cost less per GPU).
+Usable memory = GPUs x VRAM x 0.9 − 4 GB per GPU. KV room = usable − weights. "Full sequences" is how many 8,192-token conversations fit in the KV cache at the same time. Prices are the lowest in-stock on-demand price per GPU-hour at EverXCloud, read from everxcloud.ai/pricing.json on January 1, 2027 at 03:33 UTC, tax excluded: Marketplace for the RTX PRO 6000 Server Edition ($1.29; Premium $1.77), Premium for the H100 SXM, H200, B200 and B300 ($13.66 for a 1-GPU server, $9.00 per GPU in an 8-GPU server; the B300 is also on the Marketplace at $7.50 per GPU, but only as a whole 8-GPU server), each priced for the server size in its row (1x or 2x; 8-GPU servers cost less per GPU).
 
 | Setup | Weights | Fits | KV room (GB) | Tokens in cache (BF16 KV) | Full sequences | $/hour | $ per sequence-slot-hour |
 |---|---|---|---|---|---|---|---|
-| 1x RTX PRO 6000 Blackwell 96 GB | BF16 | no | - | - | - | 1.77 | - |
-| 1x RTX PRO 6000 Blackwell 96 GB | FP8 | yes | 11.9 | 36,163 | 4 | 1.77 | 0.443 |
-| 1x RTX PRO 6000 Blackwell 96 GB | INT4 (AWQ/GPTQ) | yes | 41.9 | 127,869 | 15 | 1.77 | 0.118 |
-| 1x H100 SXM 80 GB | BF16 | no | - | - | - | 6.51 | - |
-| 1x H100 SXM 80 GB | FP8 | no | - | - | - | 6.51 | - |
-| 1x H100 SXM 80 GB | INT4 (AWQ/GPTQ) | yes | 27.5 | 83,923 | 10 | 6.51 | 0.651 |
-| 2x H100 SXM 80 GB (TP=2) | BF16 | no | - | - | - | 15.18 | - |
-| 2x H100 SXM 80 GB (TP=2) | FP8 | yes | 65.5 | 199,738 | 24 | 15.18 | 0.632 |
-| 2x H100 SXM 80 GB (TP=2) | INT4 (AWQ/GPTQ) | yes | 95.5 | 291,443 | 35 | 15.18 | 0.434 |
+| 1x RTX PRO 6000 Blackwell 96 GB | BF16 | no | - | - | - | 1.29 | - |
+| 1x RTX PRO 6000 Blackwell 96 GB | FP8 | yes | 11.9 | 36,163 | 4 | 1.29 | 0.323 |
+| 1x RTX PRO 6000 Blackwell 96 GB | INT4 (AWQ/GPTQ) | yes | 41.9 | 127,869 | 15 | 1.29 | 0.086 |
+| 1x H100 SXM 80 GB | BF16 | no | - | - | - | 4.80 | - |
+| 1x H100 SXM 80 GB | FP8 | no | - | - | - | 4.80 | - |
+| 1x H100 SXM 80 GB | INT4 (AWQ/GPTQ) | yes | 27.5 | 83,923 | 10 | 4.80 | 0.480 |
+| 2x H100 SXM 80 GB (TP=2) | BF16 | no | - | - | - | 9.22 | - |
+| 2x H100 SXM 80 GB (TP=2) | FP8 | yes | 65.5 | 199,738 | 24 | 9.22 | 0.384 |
+| 2x H100 SXM 80 GB (TP=2) | INT4 (AWQ/GPTQ) | yes | 95.5 | 291,443 | 35 | 9.22 | 0.263 |
 | 1x H200 141 GB | BF16 | no | - | - | - | 7.80 | - |
 | 1x H200 141 GB | FP8 | yes | 52.4 | 159,760 | 19 | 7.80 | 0.411 |
 | 1x H200 141 GB | INT4 (AWQ/GPTQ) | yes | 82.4 | 251,465 | 30 | 7.80 | 0.260 |
@@ -63,8 +63,8 @@ The B300 row uses the card's full 288 GB; usable memory is computed with the sam
 
 - **BF16 on one H200 is a trap.** 141 GB of weights on a 141 GB card leaves nothing for the KV cache. The smallest single GPU that serves BF16 Llama 70B is a B200, and even there only six 8K conversations fit.
 - **FP8 is the default worth starting from.** Quality on FP8 checkpoints of Llama 3.x 70B is close to BF16 for most chat and RAG workloads, and it halves the weight memory. One H200 then holds 19 concurrent 8K conversations; one B300 holds 68.
-- **4-bit on a 96 GB card is the low-cost floor.** An RTX PRO 6000 Blackwell with an AWQ checkpoint keeps 15 conversations of 8K tokens in memory for $1.77 an hour. It will be slower per token than an H100 or H200, so check latency before you commit, but for internal tools and batch jobs it is hard to beat.
-- **Two H100s are rarely better than one H200 or B300.** Tensor parallelism over two cards costs $15.18 an hour here and still cannot hold BF16 weights.
+- **4-bit on a 96 GB card is the low-cost floor.** An RTX PRO 6000 Blackwell with an AWQ checkpoint keeps 15 conversations of 8K tokens in memory for $1.29 an hour. It will be slower per token than an H100 or H200, so check latency before you commit, but for internal tools and batch jobs it is hard to beat.
+- **Two H100s are rarely better than one H200 or B300.** Tensor parallelism over two cards costs $9.22 an hour here and still cannot hold BF16 weights.
 - **A GH200 96 GB fits the same rows.** It has the same 96 GB as the RTX PRO 6000, so the FP8 (4 sequences) and 4-bit (15 sequences) rows apply unchanged, but its HBM3 reads about 4 TB/s against 1.8 TB/s, which is what sets tokens per second when decoding. On the EverXCloud Marketplace it was $2.52 an hour on 31 Dec 2026, so $0.63 per FP8 slot-hour and $0.168 per 4-bit slot-hour: [GH200 96 GB card page](https://everxcloud.ai/en/gpu/gh200-96gb?utm_source=github&utm_medium=parasite&utm_campaign=ps-vram-llama-70b).
 - **Long context changes the answer.** At 32K tokens per conversation, divide the "Full sequences" column by four. A single 128K-token request needs 43 GB of KV cache on its own, which rules out every 4-bit setup on an 80 GB card.
 
